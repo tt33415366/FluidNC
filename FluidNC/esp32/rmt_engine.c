@@ -7,6 +7,7 @@
 #include "Driver/step_engine.h"
 #include "Driver/fluidnc_gpio.h"
 #include "Driver/StepTimer.h"
+#include "Platform.h"
 #include <driver/rmt.h>
 #include <esp32-hal-gpio.h>
 #include <esp_attr.h>  // IRAM_ATTR
@@ -27,7 +28,7 @@ static uint32_t init_engine(uint32_t dir_delay_us, uint32_t pulse_delay_us, uint
 // set_step_pin() later.
 static uint32_t init_step_pin(pinnum_t step_pin, bool step_inverted) {
     static rmt_channel_t next_RMT_chan_num = RMT_CHANNEL_0;
-    if (next_RMT_chan_num == RMT_CHANNEL_MAX) {
+    if (next_RMT_chan_num >= MAX_N_RMT) {
         return -1;
     }
     rmt_channel_t rmt_chan_num = next_RMT_chan_num;
@@ -36,8 +37,8 @@ static uint32_t init_step_pin(pinnum_t step_pin, bool step_inverted) {
     rmt_config_t rmtConfig = { .rmt_mode      = RMT_MODE_TX,
                                .channel       = rmt_chan_num,
                                .gpio_num      = (gpio_num_t)step_pin,
-                               .clk_div       = 20,
-                               .mem_block_num = 2,
+                               .clk_div       = 80,
+                               .mem_block_num = 1,
                                .flags         = 0,
                                .tx_config     = {
                                        .carrier_freq_hz      = 0,
@@ -53,8 +54,8 @@ static uint32_t init_step_pin(pinnum_t step_pin, bool step_inverted) {
                                } };
 
     rmt_item32_t rmtItem[2];
-    rmtItem[0].duration0 = _dir_delay_us ? _dir_delay_us * 4 : 1;
-    rmtItem[0].duration1 = _pulse_delay_us * 4;
+    rmtItem[0].duration0 = _dir_delay_us ? _dir_delay_us : 1;
+    rmtItem[0].duration1 = _pulse_delay_us;
     rmtItem[1].duration0 = 0;
     rmtItem[1].duration1 = 0;
 
