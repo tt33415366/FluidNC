@@ -44,7 +44,7 @@ static uint32_t init_engine(uint32_t dir_delay_us, uint32_t pulse_delay_us, uint
 // set_step_pin() later.
 //
 // **grblHAL-style initialization**:
-// - clk_div = 80: APB clock (80MHz) / 80 = 1MHz → 1us per RMT tick
+// - clk_div = 20: APB clock (80MHz) / 20 = 4MHz → 0.25us per RMT tick
 // - mem_block_num = 1: Use 1 memory block (64 items, we only need 2)
 // - Fill 2 items: [0] = pulse pattern, [1] = terminator (all zeros)
 // - The pulse pattern stays in RMT internal SRAM permanently
@@ -61,7 +61,7 @@ static uint32_t init_step_pin(pinnum_t step_pin, bool step_inverted) {
         .rmt_mode      = RMT_MODE_TX,
         .channel       = rmt_chan_num,
         .gpio_num      = (gpio_num_t)step_pin,
-        .clk_div       = 80,  // 1MHz RMT clock (1us per tick)
+        .clk_div       = 20,  // 4MHz RMT clock (0.25us per tick) - matches grblHAL
         .mem_block_num = 1,   // 1 memory block = 64 RMT items (we use 2)
         .flags         = 0,
         .tx_config     = {
@@ -83,9 +83,9 @@ static uint32_t init_step_pin(pinnum_t step_pin, bool step_inverted) {
     
     // Item 0: Pulse pattern
     // duration0 = idle time (low level), duration1 = pulse time (high level)
-    // With clk_div=80, each tick = 1us, so durations are directly in microseconds
-    rmtItem[0].duration0 = _dir_delay_us ? _dir_delay_us : 1;  // Min 1us
-    rmtItem[0].duration1 = _pulse_delay_us;
+    // With clk_div=20, each tick = 0.25us, so durations are microseconds * 4
+    rmtItem[0].duration0 = _dir_delay_us ? (_dir_delay_us * 4) : 4;  // Min 4 ticks = 1us
+    rmtItem[0].duration1 = _pulse_delay_us * 4;
     rmtItem[0].level0    = rmtConfig.tx_config.idle_level;
     rmtItem[0].level1    = !rmtConfig.tx_config.idle_level;
     
@@ -154,11 +154,12 @@ static void IRAM_ATTR finish_unstep() {}
 
 // Maximum pulses per second based on configured pulse timing
 //
-// With 1MHz RMT clock (clk_div=80):
+// With 4MHz RMT clock (clk_div=20):
 // - Theoretical max depends on pulse width + dir delay
 // - Example: 5us pulse + 2us delay = 7us total → ~143kHz
 // - grblHAL reports reliable operation up to ~200kHz on ESP32
 // - ESP32-S3 should achieve similar or better performance
+// - Higher clock precision (0.25us vs 1us) reduces quantization jitter
 //
 // Note: Actual max rate also depends on:
 // - ISR execution time (~1-2us per interrupt)
