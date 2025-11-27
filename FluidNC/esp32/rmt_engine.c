@@ -62,7 +62,7 @@ static uint32_t init_step_pin(pinnum_t step_pin, bool step_inverted) {
         .channel       = rmt_chan_num,
         .gpio_num      = (gpio_num_t)step_pin,
         .clk_div       = 20,  // 4MHz RMT clock (0.25us per tick) - matches grblHAL
-        .mem_block_num = 1,   // 1 memory block = 64 RMT items (we use 2)
+        .mem_block_num = 3,   // 3 memory blocks = 192 RMT items (reduce FIFO reload interrupts)
         .flags         = 0,
         .tx_config     = {
             .carrier_freq_hz      = 0,
