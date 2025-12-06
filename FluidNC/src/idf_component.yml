@@ -1,7 +1,8 @@
 ## IDF Component Manager Manifest File
 dependencies:
   esp32async/espasyncwebserver:
-    version: ^3.8.1
+    git: https://github.com/MitchBradley/ESPAsyncWebServer.git
+    version: WebDAV
     require: public
     pre_release: true
   esp32async/asynctcp:
