@@ -10,6 +10,10 @@
 #include <soc/rtc.h>
 #include <esp_idf_version.h>
 
+#if ESP_IDF_VERSION_MAJOR >= 5
+#include "esp_private/esp_clk.h"
+#endif
+
 #include <sdkconfig.h>
 #ifdef CONFIG_IDF_TARGET_ESP32S3
 #    define HSPI_HOST SPI2_HOST
@@ -34,7 +38,11 @@ void tmc_spi_bus_setup() {
 #endif
 
     if (clk_reg_val == 0) {
+#if ESP_IDF_VERSION_MAJOR < 5
         spi_ll_master_cal_clock(SPI_LL_PERIPH_CLK_FREQ, 2000000, 128, &clk_reg_val);
+#else
+        spi_ll_master_cal_clock(esp_clk_apb_freq(), 2000000, 128, &clk_reg_val);
+#endif
     }
     spi_ll_master_set_clock_by_reg(hw, &clk_reg_val);
 

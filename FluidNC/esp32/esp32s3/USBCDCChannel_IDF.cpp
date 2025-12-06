@@ -109,7 +109,7 @@ void USBCDCChannel::init() {
         .task = {
             .size = 4096,
             .priority = 5,
-            .xCoreID = tskNO_AFFINITY,
+            .xCoreID = 0 /* tskNO_AFFINITY */,
         },
         .descriptor = {}, // Use default descriptors
         .event_cb = nullptr,

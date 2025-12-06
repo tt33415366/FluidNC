@@ -129,6 +129,13 @@ namespace WebUI {
 
     WSChannel* WSChannels::_lastWSChannel = nullptr;
 
+    // WSChannel* WSChannels::getWSChannel(std::string session) {
+    //     try {
+    //         return _wsChannelsBySession.at(session);
+    //     } catch (std::out_of_range& oor) {}
+    //     return nullptr;
+    // }
+
     WSChannel* WSChannels::getWSChannel(objnum_t pageid, std::string session) {
         for (auto it = _wsChannels.begin(); it < _wsChannels.end(); ++it) {
             if (pageid) {

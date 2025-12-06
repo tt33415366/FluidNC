@@ -18,13 +18,13 @@ idf_component_register(SRCS AssertionFailed.cpp
                             fnc_uart.cpp
                             wdt.cpp
                             coredump.c
-                            fnc_idf_uart.c
+                            fnc_idf_uart_idfbuild.c
                             timed_engine.c
                             tmc_spi_support.c
                             # esp32/Console.cpp
                             # esp32/GPIOCapabilities.cpp
                             # esp32/i2s_engine.c
-                            # esp32/rmt_engine.c
+                            # rmt_engine.c
                             # esp32s2/GPIOCapabilities.cpp
                             esp32s3/Console.cpp
                             esp32s3/GPIOCapabilities.cpp

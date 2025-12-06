@@ -85,6 +85,7 @@ idf_component_register(SRCS BTConfig.cpp
 							Machine/SPIBus.cpp
 							Machine/UserInputs.cpp
 							Machine/UserOutputs.cpp
+							Machine/InputPin.cpp
 							Motors/Dynamixel2.cpp
 							Motors/MotorDriver.cpp
 							Motors/NullMotor.cpp
@@ -149,6 +150,8 @@ idf_component_register(SRCS BTConfig.cpp
 							WebUI/WifiConfig.cpp
 							WebUI/WSChannel.cpp
 							WebUI/ASyncTCP_Shim.cpp
+							WebUI/Mime.cpp
+							WebUI/WebDAV.cpp
                             version.cpp
 
 							# extra
@@ -165,3 +168,4 @@ idf_component_register(SRCS BTConfig.cpp
 
 # Force a rebuild of the registry when source files change
 set_property(TARGET ${COMPONENT_LIB} PROPERTY ADDITIONAL_CLEAN_FILES ${REGISTRY_OUTPUT})
+set(CMAKE_CXX_STANDARD 17)

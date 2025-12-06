@@ -360,7 +360,7 @@ namespace WebUI {
                     request->client()->close();
                     return 0;  //RESPONSE_TRY_AGAIN; // This only works for ChunkedResponse
                 }
-                if (total >= file->size() || request->methodToString() != "GET") {
+                if (total >= file->size() || strcmp(request->methodToString(), "GET") != 0) {
                     file = nullptr;
                     return 0;
                 }
@@ -498,7 +498,7 @@ namespace WebUI {
         char line[256];
         strncpy(line, cmd, 255);
         AsyncWebServerResponse* response;
-        if (request->methodToString() == "GET") {
+        if (strcmp(request->methodToString(), "GET") == 0) {
             WebClient* webClient = new WebClient();
             webClient->attachWS(silent);
             webClient->executeCommandBackground(line);

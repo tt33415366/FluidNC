@@ -61,7 +61,7 @@ namespace WebUI {
         static AsyncWebSocket*         _server;
 
         static WSChannel* _lastWSChannel;
-        static WSChannel* getWSChannel(uint32_t pageid, std::string session);
+        static WSChannel* getWSChannel(objnum_t pageid, std::string session);
 
     public:
         static void removeChannel(WSChannel* channel);

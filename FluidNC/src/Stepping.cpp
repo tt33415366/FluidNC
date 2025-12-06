@@ -49,7 +49,10 @@ namespace Machine {
     void Stepping::afterParse() {
         const char* name = stepTypes[_engine].name;
         step_engine      = find_engine(name);
-        Assert(step_engine, "Cannot find stepping engine for %s", name);
+        if (!step_engine) {
+            step_engine = find_engine("Timed");
+        }
+        // Assert(step_engine, "Cannot find stepping engine for %s", name);
 #if MAX_N_I2SO
         Assert(strcmp("I2S", name) || config->_i2so, "I2SO bus must be configured for this stepping type");
 #endif
